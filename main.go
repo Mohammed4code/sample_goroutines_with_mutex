@@ -41,10 +41,9 @@ func fetchAndDisplay(url string) {
 	// Send  HTTP GET request
 	resp, err := http.Get(url)
 	if err != nil {
-		// cock1
-		m.Lock()
+		
 		fmt.Printf("[-] Error fetching %s: %v\n", url, err)
-		 m.Unlock()
+		
 		return
 	}
 	// Close the response body to prevent resource leaks
@@ -53,10 +52,7 @@ func fetchAndDisplay(url string) {
 	// Read the entire response body
 	bodyBytes, err := io.ReadAll(resp.Body)
 	if err != nil {
-		//lock 2
-			m.Lock()
 		fmt.Printf("[-] Error reading body from %s: %v\n", url, err)
-		 m.Unlock()
 		return
 	}
 	//Prevent more than one goroutin from entering
