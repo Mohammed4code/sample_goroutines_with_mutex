@@ -39,6 +39,8 @@ func main() {
 
 func fetchAndDisplay(url string) {
 	// Send  HTTP GET request
+		m.Lock()
+	defer m.Unlock() 
 	resp, err := http.Get(url)
 	if err != nil {
 		
@@ -56,8 +58,7 @@ func fetchAndDisplay(url string) {
 		return
 	}
 	//Prevent more than one goroutin from entering
-	m.Lock()
-	defer m.Unlock() 	
+	
 	
         fmt.Printf("\n\n") 
         fmt.Printf("\n[+] SITE: %s (Status: %s)\n", url, resp.Status)
